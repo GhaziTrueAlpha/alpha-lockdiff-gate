@@ -1,0 +1,7 @@
+{
+  "name": "alpha-lockdiff-gate",
+  "private": true,
+  "description": "Compare npm lockfiles and enforce registry, integrity, and version-bump policies.",
+  "bin": { "lockdiff-gate": "src/cli.js" },
+  "scripts": { "test": "node --test" }
+}
