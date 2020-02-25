@@ -4,12 +4,13 @@
 
 **Stack:** JavaScript (Node.js)
 
-**Status:** v0.3.0 development checkpoint (2020-02-16)
+**Status:** v0.4.0 development checkpoint (2020-02-25)
 
 ## Recent checkpoints
 - v0.1.0 (2019-12-16): Initialize lockdiff-gate package metadata and CLI banner
 - v0.2.0 (2020-02-11): Parse lockfile v2 and v3 packages maps into normalized lock entries
 - v0.3.0 (2020-02-16): record Flatten legacy v1 nested dependency trees into install-path entries implementation notes in DEVLOG
+- v0.4.0 (2020-02-25): document Flatten legacy v1 nested dependency trees into install-path entries implementation notes in DEVLOG
 
 ## Next milestone
 - v0.5.0: Flatten legacy v1 nested dependency trees into install-path entries
