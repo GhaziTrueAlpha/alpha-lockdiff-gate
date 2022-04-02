@@ -20,17 +20,32 @@ function normalizeEntry(installPath, name, entry) {
   };
 }
 
+function flattenV1(deps, prefix, out) {
+  for (const [name, entry] of Object.entries(deps || {})) {
+    if (!entry || typeof entry !== "object") continue;
+    const installPath = prefix ? prefix + "/node_modules/" + name : "node_modules/" + name;
+    out.set(installPath, normalizeEntry(installPath, name, entry));
+    if (entry.dependencies && typeof entry.dependencies === "object") {
+      flattenV1(entry.dependencies, installPath, out);
+    }
+  }
+}
+
 function parseLockfile(text) {
   const data = JSON.parse(text);
   const out = new Map();
-  if (!data.packages || typeof data.packages !== "object") {
-    throw new Error("lockfile has no packages map");
+  if (data.packages && typeof data.packages === "object") {
+    for (const [installPath, entry] of Object.entries(data.packages)) {
+      if (!installPath || !entry || typeof entry !== "object") continue;
+      out.set(installPath, normalizeEntry(installPath, nameFromPath(installPath, entry), entry));
+    }
+  } else if (data.dependencies && typeof data.dependencies === "object") {
+    flattenV1(data.dependencies, "", out);
+  } else {
+    throw new Error("lockfile has no packages or dependencies map");
   }
-  for (const [installPath, entry] of Object.entries(data.packages)) {
-    if (!installPath || !entry || typeof entry !== "object") continue;
-    out.set(installPath, normalizeEntry(installPath, nameFromPath(installPath, entry), entry));
-  }
-  return { lockfileVersion: Number(data.lockfileVersion || 2), packages: out };
+  const version = Number(data.lockfileVersion || (data.packages ? 2 : 1));
+  return { lockfileVersion: version, packages: out };
 }
 
 module.exports = { parseLockfile };
