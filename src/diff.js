@@ -1,5 +1,21 @@
 "use strict";
 
+const { parseSemver } = require("./lockfile");
+
+function classifyVersionChange(oldVersion, newVersion) {
+  if (oldVersion === newVersion) return "unchanged";
+  const before = parseSemver(oldVersion);
+  const after = parseSemver(newVersion);
+  if (!before || !after) return "unknown";
+  if (after.major !== before.major) return after.major > before.major ? "major" : "downgrade";
+  if (after.minor !== before.minor) return after.minor > before.minor ? "minor" : "downgrade";
+  if (after.patch !== before.patch) return after.patch > before.patch ? "patch" : "downgrade";
+  if (after.prerelease !== before.prerelease) return "prerelease";
+  return "unchanged";
+}
+
+"use strict";
+
 function changedFields(before, after) {
   const fields = [];
   for (const key of ["name", "version", "resolved", "integrity", "dev", "optional"]) {
@@ -21,7 +37,7 @@ function diffPackages(before, after) {
     } else {
       const fields = changedFields(oldEntry, newEntry);
       if (fields.length) {
-        changes.push({ kind: "changed", path: installPath, name: newEntry.name, before: oldEntry, after: newEntry, fields, versionChange: fields.includes("version") ? "changed" : "unchanged" });
+        changes.push({ kind: "changed", path: installPath, name: newEntry.name, before: oldEntry, after: newEntry, fields, versionChange: fields.includes("version") ? classifyVersionChange(oldEntry.version, newEntry.version) : "unchanged" });
       }
     }
   }
@@ -34,4 +50,4 @@ function summarize(changes) {
   return summary;
 }
 
-module.exports = { diffPackages, summarize };
+module.exports = { diffPackages, summarize, classifyVersionChange };
