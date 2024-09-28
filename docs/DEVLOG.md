@@ -12,3 +12,6 @@
 ## v0.10.0 — 2023-07-23
 - prepare Wire first CLI diff run with text summary and policy gate implementation notes in DEVLOG
 
+## v0.12.0 — 2024-09-28
+- record Add report formatter, JSON payload, help flag, and repeatable policy options implementation notes...
+

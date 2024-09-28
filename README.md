@@ -4,15 +4,15 @@
 
 **Stack:** JavaScript (Node.js)
 
-**Status:** v0.10.0 development checkpoint (2023-07-23)
+**Status:** v0.12.0 development checkpoint (2024-09-28)
 
 ## Recent checkpoints
-- v0.5.0 (2022-04-02): Flatten legacy v1 nested dependency trees into install-path entries
-- v0.6.0 (2022-04-07): outline Compute field-level diffs for added, removed, and changed packages implementation notes in DEVLOG
 - v0.7.0 (2022-05-25): Compute field-level diffs for added, removed, and changed packages
 - v0.8.0 (2023-01-27): Classify semantic version changes and expose parseSemver
 - v0.9.0 (2023-07-13): Evaluate blocked registry hosts, missing integrity hashes, and major bumps
 - v0.10.0 (2023-07-23): prepare Wire first CLI diff run with text summary and policy gate implementation notes in DEVLOG
+- v0.11.0 (2024-09-24): Wire first CLI diff run with text summary and policy gate
+- v0.12.0 (2024-09-28): record Add report formatter, JSON payload, help flag, and repeatable policy options implementation notes...
 
 ## Next milestone
-- v0.11.0: Wire first CLI diff run with text summary and policy gate
+- v0.13.0: Add report formatter, JSON payload, help flag, and repeatable policy options
