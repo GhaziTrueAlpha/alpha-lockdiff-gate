@@ -14,6 +14,7 @@ const USAGE = [
   "  --block-host <host>       Fail when a changed package resolves from host (repeatable)",
   "  --fail-on-major           Fail on major version bumps",
   "  --fail-on-downgrade       Fail on version downgrades",
+  "  --fail-on-downgrade       Fail on version downgrades",
   "  --require-integrity       Fail when a changed package has no integrity hash",
   "  --fail-on-changes         Fail on any dependency change",
   "  --json                    Print a JSON report",
@@ -21,11 +22,12 @@ const USAGE = [
 ].join("\n");
 
 function parseArgs(argv) {
-  const options = { blockedHosts: [], failOnMajor: false, requireIntegrity: false, failOnChanges: false, json: false, help: false, files: [] };
+  const options = { blockedHosts: [], failOnMajor: false, failOnDowngrade: false, requireIntegrity: false, failOnChanges: false, json: false, help: false, files: [] };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--json") options.json = true;
     else if (arg === "--fail-on-major") options.failOnMajor = true;
+    else if (arg === "--fail-on-downgrade") options.failOnDowngrade = true;
     else if (arg === "--require-integrity") options.requireIntegrity = true;
     else if (arg === "--fail-on-changes") options.failOnChanges = true;
     else if (arg === "-h" || arg === "--help") options.help = true;

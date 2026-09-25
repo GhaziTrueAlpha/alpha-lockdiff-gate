@@ -10,8 +10,11 @@ function classifyVersionChange(oldVersion, newVersion) {
   if (after.major !== before.major) return after.major > before.major ? "major" : "downgrade";
   if (after.minor !== before.minor) return after.minor > before.minor ? "minor" : "downgrade";
   if (after.patch !== before.patch) return after.patch > before.patch ? "patch" : "downgrade";
-  if (after.prerelease !== before.prerelease) return "prerelease";
-  return "unchanged";
+  if (before.prerelease !== after.prerelease) {
+    if (after.prerelease && !before.prerelease) return "downgrade";
+    return "prerelease";
+  }
+  return "unknown";
 }
 
 "use strict";

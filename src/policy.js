@@ -25,6 +25,9 @@ function evaluatePolicy(changes, options = {}) {
     if (options.failOnMajor && change.versionChange === "major") {
       violations.push({ code: "major-bump", path: change.path, name: entry.name, message: entry.name + " " + change.before.version + " -> " + entry.version + " crosses a major version" });
     }
+    if (options.failOnDowngrade && change.versionChange === "downgrade") {
+      violations.push({ code: "version-downgrade", path: change.path, name: entry.name, message: entry.name + " " + change.before.version + " -> " + entry.version + " is a downgrade" });
+    }
   }
   return violations;
 }

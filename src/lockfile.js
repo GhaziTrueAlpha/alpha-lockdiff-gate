@@ -31,18 +31,31 @@ function flattenV1(deps, prefix, out) {
   }
 }
 
-function parseLockfile(text) {
-  const data = JSON.parse(text);
+function readMeta(text, label) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch (err) {
+    throw new Error(label + ": invalid JSON (" + err.message + ")");
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error(label + ": expected a JSON object");
+  }
+  return data;
+}
+
+function parseLockfile(text, label = "lockfile") {
+  const data = readMeta(text, label);
   const out = new Map();
-  if (data.packages && typeof data.packages === "object") {
+  if (data.packages && typeof data.packages === "object" && !Array.isArray(data.packages)) {
     for (const [installPath, entry] of Object.entries(data.packages)) {
       if (!installPath || !entry || typeof entry !== "object") continue;
       out.set(installPath, normalizeEntry(installPath, nameFromPath(installPath, entry), entry));
     }
-  } else if (data.dependencies && typeof data.dependencies === "object") {
+  } else if (data.dependencies && typeof data.dependencies === "object" && !Array.isArray(data.dependencies)) {
     flattenV1(data.dependencies, "", out);
   } else {
-    throw new Error("lockfile has no packages or dependencies map");
+    throw new Error(label + ": no packages or dependencies map found");
   }
   const version = Number(data.lockfileVersion || (data.packages ? 2 : 1));
   return { lockfileVersion: version, packages: out };
