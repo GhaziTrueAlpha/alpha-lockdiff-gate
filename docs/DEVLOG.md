@@ -15,3 +15,6 @@
 ## v0.12.0 — 2024-09-28
 - record Add report formatter, JSON payload, help flag, and repeatable policy options implementation notes...
 
+## v0.15.0 — 2026-10-03
+- capture Add node:test coverage for lock parsing, diff summaries, and semver classification implementation...
+
