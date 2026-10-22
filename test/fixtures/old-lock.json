@@ -1,0 +1,23 @@
+{
+  "name": "fixture-app",
+  "lockfileVersion": 3,
+  "packages": {
+    "": { "name": "fixture-app", "version": "1.0.0" },
+    "node_modules/left-pad": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/left-pad/-/left-pad-1.3.0.tgz",
+      "integrity": "sha512-oldleftpad"
+    },
+    "node_modules/legacy": {
+      "version": "2.1.0",
+      "resolved": "https://registry.npmjs.org/legacy/-/legacy-2.1.0.tgz",
+      "integrity": "sha512-oldlegacy",
+      "dev": true
+    },
+    "node_modules/removed-pkg": {
+      "version": "0.4.0",
+      "resolved": "https://registry.npmjs.org/removed-pkg/-/removed-pkg-0.4.0.tgz",
+      "integrity": "sha512-removed"
+    }
+  }
+}
