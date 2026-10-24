@@ -18,3 +18,6 @@
 ## v0.15.0 — 2026-10-03
 - capture Add node:test coverage for lock parsing, diff summaries, and semver classification implementation...
 
+## v0.17.0 — 2026-10-24
+- summarize Add policy unit tests and CLI JSON integration fixtures implementation notes in DEVLOG
+
