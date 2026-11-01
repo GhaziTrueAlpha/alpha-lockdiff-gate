@@ -52,3 +52,42 @@ test("reports metadata-only field changes", () => {
   assert.deepEqual(changes[0].fields, ["dev"]);
   assert.equal(changes[0].versionChange, "unchanged");
 });
+
+
+const { evaluatePolicy } = require("../src/policy");
+const { spawnSync } = require("node:child_process");
+const cli = path.join(__dirname, "..", "src", "cli.js");
+
+test("evaluates registry, integrity, major, and downgrade policies", () => {
+  const changes = diffPackages(load("old-lock.json"), load("new-lock.json"));
+  const violations = evaluatePolicy(changes, {
+    blockedHosts: ["mirror.example.test"], requireIntegrity: true, failOnMajor: true, failOnDowngrade: true
+  });
+  assert.deepEqual(violations.map((item) => item.code).sort(), [
+    "blocked-host", "major-bump", "missing-integrity", "missing-integrity", "version-downgrade"
+  ]);
+});
+
+test("CLI emits JSON and enforces policy flags", () => {
+  const args = [
+    cli, path.join(fixtures, "old-lock.json"), path.join(fixtures, "new-lock.json"),
+    "--json", "--block-host", "mirror.example.test", "--require-integrity", "--fail-on-major", "--fail-on-downgrade"
+  ];
+  const result = spawnSync(process.execPath, args, { encoding: "utf8" });
+  assert.equal(result.status, 1);
+  const report = JSON.parse(result.stdout);
+  assert.equal(report.summary.total, 4);
+  assert.equal(report.failed, true);
+  assert.equal(report.violations.length, 5);
+});
+
+test("CLI fails on changes when requested and passes for identical lockfiles", () => {
+  const oldPath = path.join(fixtures, "old-lock.json");
+  const newPath = path.join(fixtures, "new-lock.json");
+  let result = spawnSync(process.execPath, [cli, oldPath, newPath, "--fail-on-changes"], { encoding: "utf8" });
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /Gate: FAIL/);
+  result = spawnSync(process.execPath, [cli, oldPath, oldPath], { encoding: "utf8" });
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /No dependency changes/);
+});
