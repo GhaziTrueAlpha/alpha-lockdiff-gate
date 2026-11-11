@@ -21,3 +21,6 @@
 ## v0.17.0 — 2026-10-24
 - summarize Add policy unit tests and CLI JSON integration fixtures implementation notes in DEVLOG
 
+## v0.19.0 — 2026-11-11
+- review Finalize CLI file error handling, equals-style flags, and malformed fixture tests implementation...
+
