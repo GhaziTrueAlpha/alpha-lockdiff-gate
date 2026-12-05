@@ -91,3 +91,19 @@ test("CLI fails on changes when requested and passes for identical lockfiles", (
   assert.equal(result.status, 0);
   assert.match(result.stdout, /No dependency changes/);
 });
+
+
+test("CLI reports usage and malformed lockfile errors with exit code 2", () => {
+  const oldPath = path.join(fixtures, "old-lock.json");
+  const newPath = path.join(fixtures, "new-lock.json");
+  let result = spawnSync(process.execPath, [cli, oldPath], { encoding: "utf8" });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /expected/);
+  result = spawnSync(process.execPath, [cli, path.join(fixtures, "not-json.lock"), oldPath], { encoding: "utf8" });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /invalid JSON/);
+  result = spawnSync(process.execPath, [cli, oldPath, newPath, "--block-host=mirror.example.test", "--require-integrity", "--json"], { encoding: "utf8" });
+  assert.equal(result.status, 1);
+  const report = JSON.parse(result.stdout);
+  assert.ok(report.violations.some((item) => item.code === "missing-integrity" && item.name === "legacy"));
+});
